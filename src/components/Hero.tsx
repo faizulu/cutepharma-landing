@@ -52,9 +52,9 @@ export function Hero() {
           <Image
             src="/logo.png"
             alt="CutePharmaJobs logo"
-            width={140}
-            height={140}
-            className="h-16 w-16 object-contain drop-shadow-md sm:h-[112px] sm:w-[112px] md:h-[128px] md:w-[128px]"
+            width={220}
+            height={220}
+            className="h-[140px] w-[140px] object-contain drop-shadow-[0_16px_36px_rgba(0,130,202,0.28)] sm:h-[180px] sm:w-[180px] md:h-[220px] md:w-[220px]"
             priority
           />
         </div>

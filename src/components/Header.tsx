@@ -37,14 +37,14 @@ export function Header() {
 
   return (
     <header className="relative z-30 bg-white shadow-[0_4px_20px_rgba(18,50,74,0.08)]">
-      <div className="mx-auto flex h-[84px] w-full max-w-[1400px] items-center justify-between gap-3 px-4 sm:h-[96px] sm:px-6 md:px-8">
+      <div className="mx-auto flex h-[96px] w-full max-w-[1400px] items-center justify-between gap-3 px-4 sm:h-[108px] sm:px-6 md:h-[116px] md:px-8">
         <Link href="/" className="flex min-w-0 items-center gap-3 no-underline sm:gap-4">
           <Image
             src="/logo.png"
             alt="CutePharmaJobs"
             width={96}
             height={96}
-            className="h-16 w-16 shrink-0 object-contain drop-shadow-sm sm:h-[72px] sm:w-[72px] md:h-20 md:w-20"
+            className="h-[72px] w-[72px] shrink-0 object-contain drop-shadow-sm sm:h-[84px] sm:w-[84px] md:h-[96px] md:w-[96px]"
             priority
           />
           <span className="flex min-w-0 flex-col leading-[1.05]">
