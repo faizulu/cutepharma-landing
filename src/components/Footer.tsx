@@ -1,6 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CANDIDATE_LOGIN, EMPLOYER_LOGIN } from "@/lib/constants";
+import {
+  CANDIDATE_LOGIN,
+  EMPLOYER_LOGIN,
+  SITE,
+} from "@/lib/constants";
 
 export function Footer() {
   return (
@@ -15,13 +19,13 @@ export function Footer() {
               height={40}
               className="h-10 w-10 object-contain"
             />
-            <span className="text-[15px] font-extrabold text-ink">
-              CutePharmaJobs
+            <span className="text-[17px] font-extrabold tracking-tight text-cand">
+              Pharma<span className="text-accent">Jobs</span>
             </span>
           </Link>
           <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-muted">
-            India&apos;s pharma and healthcare job portal connecting candidates
-            with verified employers and recruiters.
+            Post and search pharma jobs in India. MR, ASM, RSM, ZSM, NSM, PMT,
+            QA and more for candidates and employers.
           </p>
         </div>
 
@@ -77,14 +81,25 @@ export function Footer() {
           </p>
           <ul className="mt-3 space-y-2 text-[14px] text-muted">
             <li>
-              <a
-                href="mailto:support@cutepharmajobs.com"
-                className="font-semibold text-ink hover:text-cand"
-              >
-                support@cutepharmajobs.com
+              <a href={SITE.phoneHref} className="font-semibold text-ink hover:text-cand">
+                {SITE.phone}
               </a>
             </li>
-            <li>India</li>
+            <li>
+              <a href={SITE.emailHref} className="font-semibold text-ink hover:text-cand break-all">
+                {SITE.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href={SITE.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-ink hover:text-cand"
+              >
+                WhatsApp support
+              </a>
+            </li>
           </ul>
         </div>
       </div>

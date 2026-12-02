@@ -1,35 +1,58 @@
 "use client";
 
-import { EnvelopeSimple, MapPin, Phone } from "@phosphor-icons/react";
+import {
+  EnvelopeSimple,
+  MapPin,
+  Phone,
+  WhatsappLogo,
+} from "@phosphor-icons/react";
+import { SITE } from "@/lib/constants";
 
 const ITEMS = [
+  {
+    icon: Phone,
+    label: "Phone",
+    body: (
+      <a
+        href={SITE.phoneHref}
+        className="mt-1 block text-[15px] font-semibold text-ink hover:text-cand"
+      >
+        {SITE.phone}
+      </a>
+    ),
+  },
   {
     icon: EnvelopeSimple,
     label: "Email",
     body: (
       <a
-        href="mailto:support@cutepharmajobs.com"
-        className="mt-1 block text-[15px] font-semibold text-ink hover:text-cand"
+        href={SITE.emailHref}
+        className="mt-1 block break-all text-[15px] font-semibold text-ink hover:text-cand"
       >
-        support@cutepharmajobs.com
+        {SITE.email}
       </a>
     ),
   },
   {
-    icon: Phone,
-    label: "Support",
+    icon: WhatsappLogo,
+    label: "WhatsApp",
     body: (
-      <p className="mt-1 text-[15px] font-semibold text-ink">
-        Candidate and employer helpdesk
-      </p>
+      <a
+        href={SITE.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-1 block text-[15px] font-semibold text-ink hover:text-cand"
+      >
+        Chat on WhatsApp
+      </a>
     ),
   },
   {
     icon: MapPin,
-    label: "Location",
+    label: "Coverage",
     body: (
       <p className="mt-1 text-[15px] font-semibold text-ink">
-        Serving pharmacy talent across India
+        Pharma jobs across 450+ cities in India
       </p>
     ),
   },

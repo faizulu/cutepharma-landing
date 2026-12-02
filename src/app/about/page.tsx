@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteShell } from "@/components/SiteShell";
-import { CANDIDATE_LOGIN, JOB_CATEGORIES } from "@/lib/constants";
+import {
+  CANDIDATE_LOGIN,
+  EMPLOYER_LOGIN,
+  JOB_CATEGORIES,
+  POPULAR_COMPANIES,
+  SITE,
+  STATS,
+} from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "About – CutePharmaJobs",
   description:
-    "Learn how CutePharmaJobs connects pharmacy candidates with verified employers and recruiters across India.",
+    "CutePharmaJobs helps pharma professionals search MR, ASM, RSM, ZSM and more jobs across India, and helps employers post vacancies.",
 };
 
 export default function AboutPage() {
@@ -18,50 +25,87 @@ export default function AboutPage() {
             About us
           </p>
           <h1 className="mt-3 text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold leading-[1.15] tracking-tight text-ink">
-            Built for pharmacy careers across India
+            About CutePharmaJobs
           </h1>
-          <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-muted sm:text-base">
-            CutePharmaJobs is a pharma and healthcare job portal that helps
-            candidates find verified openings and connect with recruiters. We
-            keep candidate and employer journeys separate so job seekers land in
-            the right place every time.
+          <h2 className="mt-4 text-[clamp(1.05rem,2.2vw,1.35rem)] font-bold leading-snug text-ink">
+            Every candidate should have access to vacancies for their desired
+            location and position.
+          </h2>
+          <p className="mt-4 max-w-[65ch] text-[15px] leading-relaxed text-muted sm:text-base">
+            CutePharmaJobs is a one-stop platform for pharma professionals to
+            search the latest jobs by location and designation across India. We
+            also give managers and employers a simple way to post pharma
+            vacancies. Candidate and employer portals stay separate so job
+            seekers register in the right place.
           </p>
         </div>
 
-        <div className="mx-auto mt-10 grid max-w-[1100px] gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            {
-              title: "Candidate first",
-              body: "Registration and applications start in the candidate portal, not the employer side.",
-            },
-            {
-              title: "Role-based discovery",
-              body: "Browse MR, ABM, RSM, ZSM, NSM, Product, QA, leadership, and more.",
-            },
-            {
-              title: "Verified employers",
-              body: "Apply to recruiters and companies hiring across pharmacy and healthcare.",
-            },
-          ].map((item) => (
-            <article
-              key={item.title}
-              className="rounded-[16px] border border-line bg-white p-5 sm:p-6"
+        <div className="mx-auto mt-8 grid max-w-[1100px] grid-cols-2 gap-3 sm:mt-10 md:grid-cols-4 md:gap-4">
+          {STATS.map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-[16px] border border-line bg-white px-4 py-5 text-center"
             >
-              <h2 className="text-[17px] font-extrabold text-ink">{item.title}</h2>
-              <p className="mt-2 text-[14px] leading-relaxed text-muted">
-                {item.body}
+              <p className="text-2xl font-extrabold text-cand">{stat.value}</p>
+              <p className="mt-1 text-[13px] font-semibold text-muted">
+                {stat.label}
               </p>
-            </article>
+            </div>
           ))}
         </div>
 
-        <div className="mx-auto mt-10 max-w-[1100px] rounded-[16px] border border-cand-light bg-white p-5 sm:mt-12 sm:p-8">
+        <div className="mx-auto mt-10 grid max-w-[1100px] gap-5 lg:mt-12 lg:grid-cols-2">
+          <article className="rounded-[16px] border border-cand-light bg-white p-5 sm:p-7">
+            <h2 className="text-xl font-extrabold text-ink">
+              To search latest pharma jobs
+            </h2>
+            <p className="mt-3 text-[14px] leading-relaxed text-muted sm:text-[15px]">
+              Candidates can search Medical Representative (MR), Area Sales
+              Manager (ASM), Regional Manager (RSM), Zonal Sales Manager (ZSM),
+              General Manager (GM), National Sales Manager (NSM), PMT, QA / QC,
+              Sales Admin, Distribution and other healthcare roles.
+            </p>
+            <p className="mt-3 text-[14px] leading-relaxed text-muted sm:text-[15px]">
+              Choose your role, open candidate registration, build your profile,
+              and apply to recruiters hiring across cities in India.
+            </p>
+            <a
+              href={CANDIDATE_LOGIN}
+              className="mt-5 inline-flex h-11 items-center justify-center rounded-xl bg-gradient-to-br from-cand to-cand-dark px-5 text-[14px] font-bold text-white"
+            >
+              Search as a Candidate
+            </a>
+          </article>
+
+          <article className="rounded-[16px] border border-[#a7f3d0] bg-white p-5 sm:p-7">
+            <h2 className="text-xl font-extrabold text-ink">
+              To post pharma vacancies
+            </h2>
+            <p className="mt-3 text-[14px] leading-relaxed text-muted sm:text-[15px]">
+              Managers and employers from the pharmaceutical industry can post
+              vacancies on a pan-India basis. Jobs can be shared with relevant
+              candidates by location and designation for faster hiring.
+            </p>
+            <p className="mt-3 text-[14px] leading-relaxed text-muted sm:text-[15px]">
+              If you are hiring pharmacy talent, use Employer Login. Candidates
+              looking for a job should always use Candidate Login.
+            </p>
+            <a
+              href={EMPLOYER_LOGIN}
+              className="mt-5 inline-flex h-11 items-center justify-center rounded-xl bg-gradient-to-br from-emp to-emp-dark px-5 text-[14px] font-bold text-white"
+            >
+              Post as an Employer
+            </a>
+          </article>
+        </div>
+
+        <div className="mx-auto mt-10 max-w-[1100px] rounded-[16px] border border-line bg-white p-5 sm:mt-12 sm:p-8">
           <h2 className="text-[clamp(1.25rem,3vw,1.6rem)] font-extrabold text-ink">
             Roles we cover
           </h2>
           <p className="mt-2 text-[14px] text-muted">
-            From field sales to senior leadership, candidates can explore the
-            full pharma career path.
+            From field sales to senior leadership, explore the full pharma
+            career path.
           </p>
           <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {JOB_CATEGORIES.map((job) => (
@@ -76,12 +120,34 @@ export default function AboutPage() {
           </ul>
         </div>
 
-        <div className="mx-auto mt-10 flex max-w-[1100px] flex-col gap-3 sm:mt-12 sm:flex-row">
+        <div className="mx-auto mt-8 max-w-[1100px] rounded-[16px] border border-line bg-page p-5 sm:p-8">
+          <h2 className="text-[clamp(1.25rem,3vw,1.6rem)] font-extrabold text-ink">
+            Popular companies hiring
+          </h2>
+          <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+            {POPULAR_COMPANIES.map((company) => (
+              <li
+                key={company}
+                className="rounded-xl border border-line bg-white px-3 py-3 text-center text-[13px] font-semibold text-ink"
+              >
+                {company}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mx-auto mt-10 flex max-w-[1100px] flex-col gap-3 sm:mt-12 sm:flex-row sm:flex-wrap">
           <a
             href={CANDIDATE_LOGIN}
             className="inline-flex h-12 items-center justify-center rounded-xl bg-gradient-to-br from-cand to-cand-dark px-6 text-[15px] font-bold text-white"
           >
             Candidate Login / Register
+          </a>
+          <a
+            href={EMPLOYER_LOGIN}
+            className="inline-flex h-12 items-center justify-center rounded-xl bg-gradient-to-br from-emp to-emp-dark px-6 text-[15px] font-bold text-white"
+          >
+            Employer Login / Register
           </a>
           <Link
             href="/contact"
@@ -90,6 +156,18 @@ export default function AboutPage() {
             Contact us
           </Link>
         </div>
+
+        <p className="mx-auto mt-6 max-w-[1100px] text-[13px] text-muted">
+          Need help? Call{" "}
+          <a href={SITE.phoneHref} className="font-semibold text-cand">
+            {SITE.phone}
+          </a>{" "}
+          or email{" "}
+          <a href={SITE.emailHref} className="font-semibold text-cand">
+            {SITE.email}
+          </a>
+          .
+        </p>
       </section>
     </SiteShell>
   );

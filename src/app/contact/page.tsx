@@ -21,8 +21,9 @@ export default function ContactPage() {
             We are here to help
           </h1>
           <p className="mt-4 max-w-[55ch] text-[15px] leading-relaxed text-muted sm:text-base">
-            Questions about candidate registration, job applications, or
-            employer access? Send a message and our team will respond.
+            Need help searching MR / ASM / RSM / ZSM jobs, candidate
+            registration, or posting employer vacancies? Call, WhatsApp, or
+            send a message and our team will respond.
           </p>
 
           <div className="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">

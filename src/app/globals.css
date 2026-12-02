@@ -1,20 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --primary-cand: #2563eb;
-  --primary-cand-dark: #1d4ed8;
-  --primary-cand-light: #dbeafe;
-  --primary-emp: #059669;
-  --primary-emp-dark: #047857;
-  --primary-emp-light: #d1fae5;
-  --text-1: #0f172a;
-  --text-2: #475569;
-  --text-3: #94a3b8;
-  --border: #e2e8f0;
-  --bg-page: #f8fafc;
+  /* Indian Pharma Jobs inspired palette */
+  --primary-cand: #0082ca;
+  --primary-cand-dark: #0069a8;
+  --primary-cand-light: #e0f2ff;
+  --primary-accent: #ff7900;
+  --primary-accent-dark: #e56b00;
+  --primary-accent-light: #fff1e5;
+  --primary-teal: #17a2b8;
+  --primary-teal-dark: #138496;
+  --primary-emp: #4dc247;
+  --primary-emp-dark: #3aa335;
+  --primary-emp-light: #e9f9e8;
+  --text-1: #12324a;
+  --text-2: #4a6274;
+  --text-3: #8aa0b0;
+  --border: #d7e4ee;
+  --bg-page: #f4f9fc;
   --bg-card: #ffffff;
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #f4f9fc;
+  --foreground: #12324a;
 }
 
 @theme inline {
@@ -23,6 +29,11 @@
   --color-cand: var(--primary-cand);
   --color-cand-dark: var(--primary-cand-dark);
   --color-cand-light: var(--primary-cand-light);
+  --color-accent: var(--primary-accent);
+  --color-accent-dark: var(--primary-accent-dark);
+  --color-accent-light: var(--primary-accent-light);
+  --color-teal: var(--primary-teal);
+  --color-teal-dark: var(--primary-teal-dark);
   --color-emp: var(--primary-emp);
   --color-emp-dark: var(--primary-emp-dark);
   --color-emp-light: var(--primary-emp-light);
@@ -54,6 +65,34 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--primary-cand) 22%, white);
+  background: color-mix(in srgb, var(--primary-accent) 28%, white);
   color: var(--text-1);
 }
+
+/* Horizontal train scroll for popular roles */
+@keyframes roleTrain {
+  0% {
+    transform: translateX(-33.333%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.role-train-track {
+  display: flex;
+  width: max-content;
+  animation: roleTrain 18s linear infinite;
+}
+
+.role-train:hover .role-train-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role-train-track {
+    animation: none;
+  }
+}
+
+

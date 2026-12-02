@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { CheckCircle, PaperPlaneTilt } from "@phosphor-icons/react";
+import { SITE } from "@/lib/constants";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -32,7 +33,7 @@ export function ContactForm() {
       message,
     ].join("\n");
 
-    const mailto = `mailto:support@cutepharmajobs.com?subject=${encodeURIComponent(
+    const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(
       subject || "CutePharmaJobs enquiry",
     )}&body=${encodeURIComponent(body)}`;
 
@@ -48,12 +49,12 @@ export function ContactForm() {
         <h3 className="mt-3 text-lg font-extrabold text-ink">Message ready</h3>
         <p className="mt-2 text-[14px] leading-relaxed text-muted">
           Your email app should open with the enquiry filled in. If it did not,
-          write to{" "}
+            write to{" "}
           <a
-            href="mailto:support@cutepharmajobs.com"
+            href={SITE.emailHref}
             className="font-semibold text-cand underline-offset-2 hover:underline"
           >
-            support@cutepharmajobs.com
+            {SITE.email}
           </a>
           .
         </p>
