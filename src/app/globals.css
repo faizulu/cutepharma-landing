@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary-cand: #2563eb;
+  --primary-cand-dark: #1d4ed8;
+  --primary-cand-light: #dbeafe;
+  --primary-emp: #059669;
+  --primary-emp-dark: #047857;
+  --primary-emp-light: #d1fae5;
+  --text-1: #0f172a;
+  --text-2: #475569;
+  --text-3: #94a3b8;
+  --border: #e2e8f0;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --background: #f8fafc;
+  --foreground: #0f172a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cand: var(--primary-cand);
+  --color-cand-dark: var(--primary-cand-dark);
+  --color-cand-light: var(--primary-cand-light);
+  --color-emp: var(--primary-emp);
+  --color-emp-dark: var(--primary-emp-dark);
+  --color-emp-light: var(--primary-emp-light);
+  --color-ink: var(--text-1);
+  --color-muted: var(--text-2);
+  --color-faint: var(--text-3);
+  --color-line: var(--border);
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-card);
+  --font-sans: var(--font-jakarta);
+  --radius-soft: 16px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary-cand) 22%, white);
+  color: var(--text-1);
 }
