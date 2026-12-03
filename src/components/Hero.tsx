@@ -7,10 +7,10 @@ import { CANDIDATE_LOGIN, JOB_CATEGORIES } from "@/lib/constants";
 const HIGHLIGHTS = JOB_CATEGORIES.slice(0, 6);
 
 const PILL_TONES = [
-  { chip: "bg-cand text-white", ring: "border-cand/30" },
-  { chip: "bg-accent text-white", ring: "border-accent/30" },
-  { chip: "bg-teal text-white", ring: "border-teal/30" },
-  { chip: "bg-emp text-white", ring: "border-emp/30" },
+  { chip: "bg-cand text-white", ring: "border-cand/40" },
+  { chip: "bg-accent text-white", ring: "border-accent/40" },
+  { chip: "bg-teal text-white", ring: "border-teal/40" },
+  { chip: "bg-emp text-white", ring: "border-emp/40" },
 ] as const;
 
 function RolePill({
@@ -23,7 +23,7 @@ function RolePill({
   return (
     <a
       href="#job-roles"
-      className={`inline-flex shrink-0 items-center gap-2 rounded-full border-2 bg-white px-3.5 py-2.5 text-[12px] font-extrabold whitespace-nowrap text-ink shadow-[0_8px_20px_rgba(18,50,74,0.1)] sm:px-4 sm:text-[13px] ${tone.ring}`}
+      className={`inline-flex shrink-0 items-center gap-2 rounded-full border-2 bg-white/95 px-3.5 py-2.5 text-[12px] font-extrabold whitespace-nowrap text-ink shadow-[0_10px_28px_rgba(0,0,0,0.18)] backdrop-blur-sm sm:px-4 sm:text-[13px] ${tone.ring}`}
     >
       <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${tone.chip}`}>
         {job.short}
@@ -38,14 +38,20 @@ export function Hero() {
 
   return (
     <section className="relative overflow-hidden px-4 pb-10 pt-6 sm:px-6 sm:pb-14 sm:pt-10 md:px-8 md:pb-16 md:pt-12">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-40 -top-32 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(0,130,202,0.14)_0%,transparent_70%)]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-24 right-[-8%] h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(255,121,0,0.12)_0%,transparent_70%)]"
-      />
+      <div className="absolute inset-0" aria-hidden>
+        <Image
+          src="/pharma-professionals-hero.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="scale-105 object-cover object-[center_32%] brightness-[1.05] contrast-[1.08] saturate-[1.15]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#063a5c]/72 via-[#0a4f7a]/55 to-[#ff7900]/35" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#041e33]/45 via-transparent to-[#f4f9fc]" />
+        <div className="absolute -left-24 top-10 h-[340px] w-[340px] rounded-full bg-[radial-gradient(circle,rgba(0,180,255,0.28)_0%,transparent_68%)] blur-2xl" />
+        <div className="absolute bottom-16 right-[-6%] h-[300px] w-[300px] rounded-full bg-[radial-gradient(circle,rgba(255,140,40,0.35)_0%,transparent_70%)] blur-2xl" />
+      </div>
 
       <div className="relative z-10 mx-auto max-w-[960px] text-center">
         <div className="mb-4 flex justify-center sm:mb-5">
@@ -54,23 +60,23 @@ export function Hero() {
             alt="CutePharmaJobs logo"
             width={220}
             height={220}
-            className="h-[140px] w-[140px] object-contain drop-shadow-[0_16px_36px_rgba(0,130,202,0.28)] sm:h-[180px] sm:w-[180px] md:h-[220px] md:w-[220px]"
+            className="h-[140px] w-[140px] object-contain drop-shadow-[0_18px_40px_rgba(0,0,0,0.35)] sm:h-[180px] sm:w-[180px] md:h-[220px] md:w-[220px]"
             priority
           />
         </div>
 
-        <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent-light px-3 py-1 text-[11px] font-extrabold text-accent-dark sm:mb-4 sm:px-3.5 sm:py-1.5 sm:text-[12px]">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent sm:h-2 sm:w-2" />
+        <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/35 bg-accent px-3 py-1 text-[11px] font-extrabold text-white shadow-[0_10px_24px_rgba(255,121,0,0.35)] sm:mb-4 sm:px-3.5 sm:py-1.5 sm:text-[12px]">
+          <span className="h-1.5 w-1.5 rounded-full bg-white sm:h-2 sm:w-2" />
           Latest pharma jobs across India
         </p>
 
-        <h1 className="mx-auto max-w-[16ch] text-[1.75rem] font-extrabold leading-[1.15] tracking-tight text-ink sm:max-w-none sm:text-[clamp(1.9rem,5.2vw,3.4rem)] sm:leading-[1.1]">
+        <h1 className="mx-auto max-w-[16ch] text-[1.75rem] font-extrabold leading-[1.15] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.35)] sm:max-w-none sm:text-[clamp(1.9rem,5.2vw,3.4rem)] sm:leading-[1.1]">
           Post and search{" "}
-          <span className="text-cand">pharma</span>{" "}
-          <span className="text-accent">jobs</span> in India
+          <span className="text-[#7ad4ff]">pharma</span>{" "}
+          <span className="text-[#ffb366]">jobs</span> in India
         </h1>
 
-        <p className="mx-auto mt-3 max-w-[36ch] text-[14px] leading-relaxed text-muted sm:mt-4 sm:max-w-[54ch] sm:text-[15px] md:text-base">
+        <p className="mx-auto mt-3 max-w-[36ch] text-[14px] leading-relaxed text-white/88 drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)] sm:mt-4 sm:max-w-[54ch] sm:text-[15px] md:text-base">
           Search as a candidate for MR, ASM, RSM, ZSM, NSM, PMT, QA and more.
           Register in the candidate portal so you never land on employer signup
           by mistake.
@@ -79,7 +85,7 @@ export function Hero() {
         <div className="mx-auto mt-6 grid w-full max-w-md gap-2.5 sm:mt-8 sm:flex sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4">
           <a
             href={CANDIDATE_LOGIN}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-cand to-cand-dark px-5 text-[14px] font-extrabold text-white shadow-[0_8px_20px_rgba(0,130,202,0.28)] transition-transform active:scale-[0.98] sm:h-14 sm:min-w-[280px] sm:rounded-2xl sm:px-7 sm:text-[16px] sm:shadow-[0_18px_40px_rgba(0,130,202,0.42)] sm:hover:-translate-y-0.5"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-cand to-cand-dark px-5 text-[14px] font-extrabold text-white shadow-[0_12px_28px_rgba(0,130,202,0.5)] ring-2 ring-white/25 transition-transform active:scale-[0.98] sm:h-14 sm:min-w-[280px] sm:rounded-2xl sm:px-7 sm:text-[16px] sm:shadow-[0_18px_40px_rgba(0,130,202,0.55)] sm:hover:-translate-y-0.5"
           >
             <GraduationCap weight="bold" className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
             <span className="whitespace-nowrap">Search as a Candidate</span>
@@ -87,7 +93,7 @@ export function Hero() {
           </a>
           <a
             href="#job-roles"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-accent to-accent-dark px-5 text-[14px] font-extrabold text-white shadow-[0_6px_16px_rgba(255,121,0,0.25)] transition-transform active:scale-[0.98] sm:h-12 sm:rounded-2xl sm:px-6 sm:text-[15px] sm:shadow-[0_16px_36px_rgba(255,121,0,0.4)] sm:hover:-translate-y-0.5"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-accent to-accent-dark px-5 text-[14px] font-extrabold text-white shadow-[0_12px_28px_rgba(255,121,0,0.45)] ring-2 ring-white/20 transition-transform active:scale-[0.98] sm:h-12 sm:rounded-2xl sm:px-6 sm:text-[15px] sm:shadow-[0_16px_36px_rgba(255,121,0,0.5)] sm:hover:-translate-y-0.5"
           >
             Browse job roles
           </a>
@@ -95,7 +101,7 @@ export function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto mt-8 w-[100vw] max-w-[100vw] left-1/2 -translate-x-1/2 sm:mt-12">
-        <p className="mb-4 text-center text-[11px] font-extrabold uppercase tracking-[0.16em] text-faint sm:text-[12px]">
+        <p className="mb-4 text-center text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#12324a]/70 sm:text-[12px]">
           Popular roles
         </p>
 
