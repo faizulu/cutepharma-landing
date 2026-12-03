@@ -37,20 +37,20 @@ export function Hero() {
   const train = [...HIGHLIGHTS, ...HIGHLIGHTS, ...HIGHLIGHTS];
 
   return (
-    <section className="relative overflow-hidden px-4 pb-10 pt-6 sm:px-6 sm:pb-14 sm:pt-10 md:px-8 md:pb-16 md:pt-12">
-      <div className="absolute inset-0" aria-hidden>
+    <section className="relative min-h-[78vh] overflow-hidden px-4 pb-10 pt-6 sm:min-h-[70vh] sm:px-6 sm:pb-14 sm:pt-10 md:min-h-0 md:px-8 md:pb-16 md:pt-12">
+      <div className="absolute inset-0 overflow-hidden" aria-hidden>
         <Image
           src="/pharma-professionals-hero.jpg"
           alt=""
           fill
           priority
-          sizes="100vw"
-          className="scale-105 object-cover object-[center_32%] brightness-[1.05] contrast-[1.08] saturate-[1.15]"
+          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 100vw, 1600px"
+          className="object-cover object-[68%_30%] brightness-[1.05] contrast-[1.08] saturate-[1.15] sm:object-[60%_32%] md:scale-[1.03] md:object-[center_32%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#063a5c]/72 via-[#0a4f7a]/55 to-[#ff7900]/35" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#041e33]/45 via-transparent to-[#f4f9fc]" />
-        <div className="absolute -left-24 top-10 h-[340px] w-[340px] rounded-full bg-[radial-gradient(circle,rgba(0,180,255,0.28)_0%,transparent_68%)] blur-2xl" />
-        <div className="absolute bottom-16 right-[-6%] h-[300px] w-[300px] rounded-full bg-[radial-gradient(circle,rgba(255,140,40,0.35)_0%,transparent_70%)] blur-2xl" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#063a5c]/78 via-[#0a4f7a]/58 to-[#ff7900]/32 sm:from-[#063a5c]/72 sm:via-[#0a4f7a]/55 sm:to-[#ff7900]/35" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#041e33]/50 via-[#041e33]/15 to-[#f4f9fc] sm:from-[#041e33]/45" />
+        <div className="absolute -left-24 top-10 hidden h-[340px] w-[340px] rounded-full bg-[radial-gradient(circle,rgba(0,180,255,0.28)_0%,transparent_68%)] blur-2xl sm:block" />
+        <div className="absolute bottom-16 right-[-6%] hidden h-[300px] w-[300px] rounded-full bg-[radial-gradient(circle,rgba(255,140,40,0.35)_0%,transparent_70%)] blur-2xl sm:block" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-[960px] text-center">
