@@ -12,11 +12,11 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "CutePharmaJobs – Post and Search Pharma Jobs in India",
   description:
-    "Search MR, ASM, RSM, ZSM, NSM, PMT and QA jobs across India. Candidates register here. Employers post vacancies in a separate portal.",
+    "Search sales, PMT, medical affairs, QA, regulatory and manufacturing jobs across India. Candidates register here. Employers post vacancies in a separate portal.",
   openGraph: {
     title: "CutePharmaJobs – Pharma Jobs in India",
     description:
-      "Post and search pharma jobs across India. Candidate-first registration for MR, ASM, RSM, ZSM and more.",
+      "Post and search pharma jobs across India. Candidate-first registration for sales, PMT, QA, regulatory and more.",
     url: "https://www.cutepharmajobs.com/",
     siteName: "CutePharmaJobs",
     type: "website",

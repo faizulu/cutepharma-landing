@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "About – CutePharmaJobs",
   description:
-    "CutePharmaJobs helps pharma professionals search MR, ASM, RSM, ZSM and more jobs across India, and helps employers post vacancies.",
+    "CutePharmaJobs helps pharma professionals search sales, PMT, medical affairs, QA, regulatory and manufacturing jobs across India, and helps employers post vacancies.",
 };
 
 export default function AboutPage() {
@@ -60,10 +60,10 @@ export default function AboutPage() {
               To search latest pharma jobs
             </h2>
             <p className="mt-3 text-[14px] leading-relaxed text-muted sm:text-[15px]">
-              Candidates can search Medical Representative (MR), Area Sales
-              Manager (ASM), Regional Manager (RSM), Zonal Sales Manager (ZSM),
-              General Manager (GM), National Sales Manager (NSM), PMT, QA / QC,
-              Sales Admin, Distribution and other healthcare roles.
+              Candidates can search Sales, PMT, Medical Affairs, Training, QA /
+              QC, Supply Chain, Animal Health, Business Development, HR and
+              Admin, International Business, Manufacturing and Regulatory
+              Affairs roles.
             </p>
             <p className="mt-3 text-[14px] leading-relaxed text-muted sm:text-[15px]">
               Choose your role, open candidate registration, build your profile,
@@ -104,20 +104,31 @@ export default function AboutPage() {
             Roles we cover
           </h2>
           <p className="mt-2 text-[14px] text-muted">
-            From field sales to senior leadership, explore the full pharma
-            career path.
+            Functions and designations across the pharma career path.
           </p>
-          <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
             {JOB_CATEGORIES.map((job) => (
-              <li
+              <article
                 key={job.id}
-                className="rounded-xl border border-line bg-page px-4 py-3 text-[14px] font-semibold text-ink"
+                className="rounded-xl border border-line bg-page px-4 py-4"
               >
-                <span className="mr-2 text-cand">{job.short}</span>
-                {job.label}
-              </li>
+                <h3 className="text-[15px] font-extrabold text-ink">
+                  <span className="mr-2 text-cand">{job.short}</span>
+                  {job.label}
+                </h3>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {job.roles.map((role) => (
+                    <li
+                      key={role}
+                      className="rounded-full border border-line bg-white px-2.5 py-1 text-[12px] font-semibold text-ink"
+                    >
+                      {role}
+                    </li>
+                  ))}
+                </ul>
+              </article>
             ))}
-          </ul>
+          </div>
         </div>
 
         <div className="mx-auto mt-8 max-w-[1100px] rounded-[16px] border border-line bg-page p-5 sm:p-8">

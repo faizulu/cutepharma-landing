@@ -44,9 +44,9 @@ export function HowItWorks() {
               Search latest pharma jobs and register correctly
             </h3>
             <p className="mt-2 max-w-[58ch] text-[14px] leading-relaxed text-muted sm:text-[15px]">
-              Looking for Medical Rep, ASM, RSM, ZSM or other pharma roles?
-              Start here. Candidate registration keeps your applications,
-              profile and job alerts in one place.
+              Looking for sales, PMT, medical affairs, QA, manufacturing or
+              other pharma roles? Start here. Candidate registration keeps your
+              applications, profile and job alerts in one place.
             </p>
 
             <ol className="mt-6 space-y-4">
@@ -86,7 +86,7 @@ export function HowItWorks() {
             <ul className="mt-5 space-y-2">
               {[
                 "Free for job seekers",
-                "Works for MR to NSM career path",
+                "Covers sales, PMT, QA, plant and more",
                 "Separate from employer signup",
               ].map((line) => (
                 <li

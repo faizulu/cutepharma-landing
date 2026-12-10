@@ -17,8 +17,8 @@ export function MarketInsights() {
           Popular positions and companies
         </h2>
         <p className="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-muted sm:text-[15px]">
-          Based on how pharma hiring works across India: Medical Rep, ASM, RSM,
-          ZSM and leadership roles with leading companies.
+          Openings across sales, product, medical affairs, quality, regulatory
+          and plant functions with leading companies.
         </p>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
@@ -63,8 +63,8 @@ export function MarketInsights() {
               ))}
             </ul>
             <p className="mt-4 text-[13px] leading-relaxed text-muted">
-              Plus many more recruiters posting Medical Rep, Area Sales Manager,
-              Regional, Zonal and National roles across India.
+              Plus many more recruiters posting sales, PMT, QA, regulatory,
+              manufacturing and international roles across India.
             </p>
           </motion.div>
         </div>

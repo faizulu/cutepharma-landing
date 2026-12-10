@@ -16,9 +16,242 @@ export const SITE = {
   referenceSite: "https://www.indianpharmajobs.com/",
 } as const;
 
+export const JOB_CATEGORIES = [
+  {
+    id: "sales",
+    label: "Sales",
+    short: "SALES",
+    description:
+      "Field and leadership sales roles from Medical Representative through BU Head.",
+    roles: [
+      "Medical Representative",
+      "Area Business Manager (ABM)",
+      "Regional Sales Manager (RSM)",
+      "Zonal Sales Manager (ZSM)",
+      "National Sales Manager (NSM)",
+      "Lead Sales",
+      "Country Manager",
+      "DSM (3rd line)",
+      "VP, Sales and Marketing",
+      "BU Head, Sales and Marketing",
+    ],
+  },
+  {
+    id: "pmt",
+    label: "PMT",
+    short: "PMT",
+    description:
+      "Product management and marketing roles from trainee through AVP Marketing.",
+    roles: [
+      "PMT Trainee",
+      "Assistant Product Manager",
+      "Product Manager",
+      "Senior Product Manager",
+      "Group Product Manager",
+      "Marketing Manager",
+      "Senior Product Executive (SPE)",
+      "Product Executive (PE)",
+      "Senior Group Product Manager (SGPM)",
+      "Associate Vice President, Marketing",
+    ],
+  },
+  {
+    id: "medical-affairs",
+    label: "Medical Affairs",
+    short: "MA",
+    description:
+      "Medical, clinical, safety and medical affairs leadership openings.",
+    roles: [
+      "Medical Advisor",
+      "Clinical Research Associate",
+      "Clinical Trial Coordinator",
+      "Pharmacovigilance Executive",
+      "Drug Safety Associate",
+      "Medical Writer",
+      "Clinical Data Analyst",
+      "Regulatory Medical Reviewer",
+      "Medical Affairs Manager",
+    ],
+  },
+  {
+    id: "training",
+    label: "Training and Learning",
+    short: "L&D",
+    description:
+      "Training leadership, field training and product trainer roles.",
+    roles: [
+      "Head, Training",
+      "Senior Training Manager",
+      "Zonal Training Manager",
+      "Training Manager",
+      "Deputy Training Manager",
+      "Training Executive",
+      "Training Officer",
+      "Product Trainer",
+      "Field Trainer",
+      "Sales Trainer",
+    ],
+  },
+  {
+    id: "qa-qc",
+    label: "QA / QC",
+    short: "QA",
+    description:
+      "Quality assurance, quality control, validation and analyst roles.",
+    roles: [
+      "QA Officer",
+      "QA Executive",
+      "IPQA Executive",
+      "QA Chemist",
+      "Validation Executive",
+      "QC Officer",
+      "QC Executive",
+      "QC Chemist",
+      "HPLC Analyst",
+      "GC Analyst",
+    ],
+  },
+  {
+    id: "supply-chain",
+    label: "Supply Chain",
+    short: "SCM",
+    description:
+      "Distribution, warehouse, packing, logistics and inventory roles.",
+    roles: [
+      "Manager, Supply Chain and Distribution",
+      "Executive, Distribution",
+      "Head, Supply Chain and Distribution",
+      "Packing Supervisor",
+      "Packing Officer",
+      "Warehouse Executive",
+      "Dispatch Executive",
+      "Logistics Coordinator",
+      "Inventory Executive",
+      "SCM Executive",
+    ],
+  },
+  {
+    id: "animal-health",
+    label: "Animal Health",
+    short: "AH",
+    description:
+      "Veterinary sales, marketing, institutional and technical roles.",
+    roles: [
+      "Veterinary Medical Representative",
+      "Veterinary Sales Officer",
+      "Area Sales Manager, Veterinary",
+      "Regional Sales Manager, Veterinary",
+      "Product Manager, Veterinary",
+      "Group Product Manager, Veterinary",
+      "Veterinary Marketing Manager",
+      "Institutional Business Manager, Animal Health",
+      "Veterinary Doctor (BVSc)",
+      "Technical Service Executive, Veterinary",
+    ],
+  },
+  {
+    id: "business-development",
+    label: "Business Development",
+    short: "BD",
+    description:
+      "Contract manufacturing, institutional, domestic and international BD roles.",
+    roles: [
+      "Assistant Manager",
+      "Marketing Coordinator",
+      "Business Development Executive, Contract Manufacturing",
+      "Business Development Manager (BDM), Pharma",
+      "Third Party Manufacturing Executive",
+      "P2P (Propaganda to Propaganda) Executive",
+      "Loan License Executive",
+      "Institutional Business Development Executive",
+      "International Business Development Executive",
+      "Domestic Business Development Manager",
+      "Contract Manufacturing Manager",
+    ],
+  },
+  {
+    id: "hr-admin",
+    label: "HR and Admin",
+    short: "HR",
+    description:
+      "HR business partner, recruitment, payroll, admin and IR roles.",
+    roles: [
+      "HRBP Manager",
+      "Field HR",
+      "HR Recruiter",
+      "Talent Acquisition Executive",
+      "HR Executive",
+      "HR Business Partner",
+      "Payroll Executive",
+      "Training Executive",
+      "Admin Executive",
+      "IR Executive",
+    ],
+  },
+  {
+    id: "international",
+    label: "International Business",
+    short: "INT",
+    description:
+      "Country management, export and overseas sales and marketing roles.",
+    roles: [
+      "International Sales and Marketing Manager",
+      "Country Manager",
+      "Senior Country Manager",
+      "Regional Country Manager",
+      "International Business Manager",
+      "International Marketing Manager",
+      "Export Manager",
+      "Export Business Manager",
+      "International Sales Manager",
+      "Overseas Business Development Manager",
+    ],
+  },
+  {
+    id: "manufacturing",
+    label: "Manufacturing",
+    short: "MFG",
+    description:
+      "Production, plant, dosage-form and EHS roles across manufacturing.",
+    roles: [
+      "EHS Head",
+      "EHS Officer",
+      "Liquid Oral Production Officer",
+      "Ointment Production Officer",
+      "Capsule Manufacturing Officer",
+      "Tablet Manufacturing Officer",
+      "Plant Head, Engineering",
+      "Production Officer",
+      "Production Executive",
+    ],
+  },
+  {
+    id: "regulatory-affairs",
+    label: "Regulatory Affairs",
+    short: "RA",
+    description:
+      "Dossier, eCTD, labelling, submission and regulatory compliance roles.",
+    roles: [
+      "Regulatory Affairs Executive",
+      "Dossier Executive",
+      "eCTD Executive",
+      "RA Officer",
+      "Labelling Executive",
+      "Submission Executive",
+      "Regulatory Compliance Executive",
+      "RA Manager",
+    ],
+  },
+] as const;
+
+export const DESIGNATION_COUNT = JOB_CATEGORIES.reduce(
+  (total, category) => total + category.roles.length,
+  0,
+);
+
 export const STATS = [
   { value: "450+", label: "Cities covered" },
-  { value: "48+", label: "Designations" },
+  { value: `${DESIGNATION_COUNT}`, label: "Designations" },
   { value: "5000+", label: "Jobs posted" },
   { value: "98%", label: "Customer satisfaction" },
 ] as const;
@@ -36,94 +269,25 @@ export const POPULAR_COMPANIES = [
   "Novo Medisciences",
 ] as const;
 
-export const JOB_CATEGORIES = [
-  {
-    id: "medical-representative",
-    label: "Medical Representative",
-    short: "MR",
-    description: "Field sales roles for MR and Female MR across India",
-  },
-  {
-    id: "area-business-manager",
-    label: "Area Business Manager",
-    short: "ABM",
-    description: "ASM / Area Manager roles leading territory teams",
-  },
-  {
-    id: "regional-sales-manager",
-    label: "Regional Sales Manager",
-    short: "RSM",
-    description: "2nd line Regional Manager roles across regions",
-  },
-  {
-    id: "zonal-sales-manager",
-    label: "Zonal Sales Manager",
-    short: "ZSM",
-    description: "3rd line zonal leadership and growth targets",
-  },
-  {
-    id: "national-sales-manager",
-    label: "National Sales Manager",
-    short: "NSM",
-    description: "National sales leadership for pharma organisations",
-  },
-  {
-    id: "product-manager",
-    label: "Product Manager",
-    short: "PM",
-    description: "PMT, Therapy Manager and brand strategy roles",
-  },
-  {
-    id: "qa-qc-regulatory",
-    label: "QA / QC Regulatory",
-    short: "QA",
-    description: "Quality, compliance and regulatory openings",
-  },
-  {
-    id: "sales-admin-distribution",
-    label: "Sales Admin / Distribution",
-    short: "SA",
-    description: "Sales admin, distribution and support roles",
-  },
-  {
-    id: "gm-avp-vp",
-    label: "GM / AVP / VP",
-    short: "GM",
-    description: "Senior leadership including 4th line Sales Manager",
-  },
-  {
-    id: "international",
-    label: "International",
-    short: "INT",
-    description: "Pharma roles outside India",
-  },
-  {
-    id: "others",
-    label: "Other",
-    short: "ALL",
-    description: "Key Account Manager, Business Executive and more",
-  },
-] as const;
-
 export const POPULAR_POSITIONS = [
-  "(MR) Medical Representative",
-  "(ASM) Area Sales Manager",
-  "Regional Manager (2nd Line)",
-  "Area Manager (Individual Role)",
-  "Key Account Manager",
-  "Zonal Sales Manager (3rd Line)",
-  "Female Medical Representative",
-  "Therapy Manager / PMT",
-  "Business Executive",
-  "Sales Manager (4th Line)",
-  "National Sales Manager",
-  "QA / QC / Regulatory",
+  "Medical Representative",
+  "Area Business Manager (ABM)",
+  "Regional Sales Manager (RSM)",
+  "Zonal Sales Manager (ZSM)",
+  "National Sales Manager (NSM)",
+  "Product Manager",
+  "Medical Advisor",
+  "QA Executive",
+  "Regulatory Affairs Executive",
+  "Veterinary Medical Representative",
+  "Business Development Manager (BDM), Pharma",
+  "Production Officer",
 ] as const;
 
 export const HOW_IT_WORKS_CANDIDATE = [
   {
-    title: "Choose your designation",
-    body: "Pick MR, Female MR, ASM, Area Manager, RSM, ZSM, NSM, PMT, Therapy Manager, QA / QC, Sales Admin or leadership roles.",
+    title: "Choose your function",
+    body: "Pick Sales, PMT, Medical Affairs, Training, QA / QC, Supply Chain, Animal Health, Business Development, HR, International, Manufacturing or Regulatory Affairs.",
   },
   {
     title: "Search by city and region",
@@ -135,7 +299,7 @@ export const HOW_IT_WORKS_CANDIDATE = [
   },
   {
     title: "Build your free profile",
-    body: "Add experience, preferred therapy, current location and CV details once. Reuse the same profile for every application.",
+    body: "Add experience, preferred function, current location and CV details once. Reuse the same profile for every application.",
   },
   {
     title: "Apply and track status",

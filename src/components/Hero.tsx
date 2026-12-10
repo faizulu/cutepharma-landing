@@ -4,7 +4,7 @@ import { ArrowRight, GraduationCap } from "@phosphor-icons/react";
 import Image from "next/image";
 import { CANDIDATE_LOGIN, JOB_CATEGORIES } from "@/lib/constants";
 
-const HIGHLIGHTS = JOB_CATEGORIES.slice(0, 6);
+const HIGHLIGHTS = JOB_CATEGORIES;
 
 const PILL_TONES = [
   { chip: "bg-cand text-white", ring: "border-cand/40" },
@@ -77,9 +77,8 @@ export function Hero() {
         </h1>
 
         <p className="mx-auto mt-3 max-w-[36ch] text-[14px] leading-relaxed text-white/88 drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)] sm:mt-4 sm:max-w-[54ch] sm:text-[15px] md:text-base">
-          Search as a candidate for MR, ASM, RSM, ZSM, NSM, PMT, QA and more.
-          Register in the candidate portal so you never land on employer signup
-          by mistake.
+          Search sales, PMT, medical affairs, QA, regulatory and plant roles.
+          Register as a candidate so you stay on the right portal.
         </p>
 
         <div className="mx-auto mt-6 grid w-full max-w-md gap-2.5 sm:mt-8 sm:flex sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4">
@@ -102,7 +101,7 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto mt-8 w-[100vw] max-w-[100vw] left-1/2 -translate-x-1/2 sm:mt-12">
         <p className="mb-4 text-center text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#12324a]/70 sm:text-[12px]">
-          Popular roles
+          Job functions
         </p>
 
         <div className="role-train relative overflow-hidden py-2">

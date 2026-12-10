@@ -95,9 +95,9 @@ export function CandidateBenefits() {
               </h3>
               <ul className="mt-5 space-y-2.5 text-[14px] text-white/90">
                 {[
-                  "Medical Representative to NSM tracks",
-                  "QA, Product, Distribution, Leadership",
-                  "International and other openings",
+                  "Sales from Medical Representative to BU Head",
+                  "PMT, Medical Affairs, QA / QC and Regulatory",
+                  "Supply chain, manufacturing, HR, animal health and international",
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-2">
                     <CheckCircle

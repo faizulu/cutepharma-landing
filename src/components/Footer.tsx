@@ -24,8 +24,8 @@ export function Footer() {
             </span>
           </Link>
           <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-muted">
-            Post and search pharma jobs in India. MR, ASM, RSM, ZSM, NSM, PMT,
-            QA and more for candidates and employers.
+            Post and search pharma jobs in India. Sales, PMT, Medical Affairs,
+            QA / QC, supply chain, manufacturing and more.
           </p>
         </div>
 
@@ -51,7 +51,7 @@ export function Footer() {
             </li>
             <li>
               <Link href="/#job-roles" className="font-semibold text-ink hover:text-cand">
-                Job categories
+                Job functions
               </Link>
             </li>
           </ul>

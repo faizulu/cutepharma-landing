@@ -3,17 +3,19 @@
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
-  Buildings,
-  ClipboardText,
+  Briefcase,
+  ChalkboardTeacher,
+  Factory,
   GlobeHemisphereEast,
   GraduationCap,
   Handshake,
-  MagnifyingGlass,
-  MapPin,
+  Heartbeat,
+  Package,
+  PawPrint,
   ShieldCheck,
-  Storefront,
+  Truck,
+  Users,
   UsersThree,
-  Briefcase,
 } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
 import {
@@ -22,17 +24,18 @@ import {
 } from "@/lib/constants";
 
 const ICONS: Record<string, Icon> = {
-  "medical-representative": Handshake,
-  "area-business-manager": MapPin,
-  "regional-sales-manager": UsersThree,
-  "zonal-sales-manager": Buildings,
-  "national-sales-manager": Storefront,
-  "product-manager": ClipboardText,
-  "qa-qc-regulatory": ShieldCheck,
-  "sales-admin-distribution": MagnifyingGlass,
-  "gm-avp-vp": Briefcase,
+  sales: Handshake,
+  pmt: Briefcase,
+  "medical-affairs": Heartbeat,
+  training: ChalkboardTeacher,
+  "qa-qc": ShieldCheck,
+  "supply-chain": Truck,
+  "animal-health": PawPrint,
+  "business-development": UsersThree,
+  "hr-admin": Users,
   international: GlobeHemisphereEast,
-  others: GraduationCap,
+  manufacturing: Factory,
+  "regulatory-affairs": Package,
 };
 
 const THEMES = [
@@ -93,15 +96,15 @@ export function JobCategories() {
             Job categories
           </p>
           <h2 className="text-[clamp(1.4rem,3vw,2rem)] font-extrabold tracking-tight text-ink">
-            Choose your job category
+            Choose your job function
           </h2>
           <p className="mt-2 text-[14px] leading-relaxed text-muted sm:text-[15px]">
-            Tap a role to open candidate registration. You will not be sent to
-            the employer portal.
+            Tap a function to open candidate registration. You will not be sent
+            to the employer portal.
           </p>
         </div>
 
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {JOB_CATEGORIES.map((job, i) => {
             const Icon = ICONS[job.id] ?? GraduationCap;
             const theme = THEMES[i % THEMES.length];
@@ -147,6 +150,16 @@ export function JobCategories() {
                     <p className="mt-1.5 text-[13px] leading-snug text-muted">
                       {job.description}
                     </p>
+                    <ul className="mt-3 flex flex-wrap gap-1.5">
+                      {job.roles.map((role) => (
+                        <li
+                          key={role}
+                          className="rounded-full border border-line bg-white/80 px-2.5 py-1 text-[11px] font-semibold leading-snug text-ink"
+                        >
+                          {role}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
                   <span
