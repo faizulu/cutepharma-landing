@@ -38,6 +38,12 @@ export default function AboutPage() {
             vacancies. Candidate and employer portals stay separate so job
             seekers register in the right place.
           </p>
+          <Link
+            href="/portfolio"
+            className="mt-5 inline-flex h-11 items-center justify-center rounded-xl border-2 border-cand bg-white px-5 text-[14px] font-bold text-cand"
+          >
+            Who we are
+          </Link>
         </div>
 
         <div className="mx-auto mt-8 grid max-w-[1100px] grid-cols-2 gap-3 sm:mt-10 md:grid-cols-4 md:gap-4">

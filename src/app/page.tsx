@@ -5,6 +5,7 @@ import { JobCategories } from "@/components/JobCategories";
 import { HowItWorks } from "@/components/HowItWorks";
 import { MarketInsights } from "@/components/MarketInsights";
 import { CandidateBenefits } from "@/components/CandidateBenefits";
+import { HomeTestimonials } from "@/components/HomeTestimonials";
 
 export default function HomePage() {
   return (
@@ -15,6 +16,7 @@ export default function HomePage() {
       <HowItWorks />
       <MarketInsights />
       <CandidateBenefits />
+      <HomeTestimonials />
     </SiteShell>
   );
 }

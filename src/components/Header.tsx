@@ -9,13 +9,15 @@ import { CANDIDATE_LOGIN, EMPLOYER_LOGIN } from "@/lib/constants";
 
 const NAV = [
   { href: "/", label: "Home", tone: "bg-cand" },
-  { href: "/#job-roles", label: "Search Jobs", tone: "bg-accent" },
-  { href: EMPLOYER_LOGIN, label: "Hire Candidates", tone: "bg-teal", external: true },
-  { href: "/contact", label: "Contact", tone: "bg-emp" },
+  { href: "/portfolio", label: "Who we are", tone: "bg-accent" },
+  { href: "/#job-roles", label: "Search Jobs", tone: "bg-teal" },
+  { href: EMPLOYER_LOGIN, label: "Hire Candidates", tone: "bg-emp", external: true },
+  { href: "/contact", label: "Contact", tone: "bg-cand-dark" },
 ];
 
 const SIMPLE_NAV = [
   { href: "/", label: "Home" },
+  { href: "/portfolio", label: "Who we are" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -93,7 +95,7 @@ export function Header() {
         className="hidden border-t border-line lg:block"
         aria-label="Primary colorful"
       >
-        <div className="mx-auto grid max-w-[1400px] grid-cols-4 overflow-hidden">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-5 overflow-hidden">
           {NAV.map((item) => {
             const className = `${item.tone} px-4 py-3.5 text-center text-[14px] font-extrabold uppercase tracking-[0.08em] text-white transition-opacity hover:opacity-90`;
             if (item.external) {

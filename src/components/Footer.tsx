@@ -40,6 +40,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/portfolio" className="font-semibold text-ink hover:text-cand">
+                Who we are
+              </Link>
+            </li>
+            <li>
               <Link href="/about" className="font-semibold text-ink hover:text-cand">
                 About
               </Link>
