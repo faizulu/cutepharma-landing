@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
@@ -71,18 +72,18 @@ const POSITION_GROUPS: readonly {
   },
 ];
 
-const COMPANY_TONES = [
-  "bg-cand text-white",
-  "bg-accent text-white",
-  "bg-teal text-white",
-  "bg-emp-dark text-white",
-  "bg-ink text-white",
-] as const;
-
-function initials(name: string) {
-  const words = name.split(" ").filter(Boolean);
-  return (words[0][0] + (words[1]?.[0] ?? "")).toUpperCase();
-}
+const COMPANY_LOGOS: Record<(typeof POPULAR_COMPANIES)[number], string> = {
+  "Ajanta Pharma": "/companies/ajanta.png",
+  "IPCA Labs": "/companies/ipca.png",
+  "Centaur Pharma": "/companies/centaur.png",
+  "Alembic Pharma": "/companies/alembic.png",
+  "Cadila Pharma": "/companies/cadila.png",
+  "Dr Reddy": "/companies/dr-reddys.png",
+  "Glenmark Pharma": "/companies/glenmark.png",
+  "Hetero Healthcare": "/companies/hetero.png",
+  "Indoco Remedies": "/companies/indoco.png",
+  "Novo Medisciences": "/companies/novo.png",
+};
 
 export function MarketInsights() {
   const reduce = useReducedMotion();
@@ -175,18 +176,22 @@ export function MarketInsights() {
                 {POPULAR_COMPANIES.length}+ hiring
               </span>
             </div>
-            <ul className="mt-4 grid flex-1 auto-rows-fr grid-cols-1 gap-2.5 min-[460px]:grid-cols-2">
-              {POPULAR_COMPANIES.map((company, i) => (
+            <ul className="mt-4 grid flex-1 auto-rows-fr grid-cols-2 gap-2.5">
+              {POPULAR_COMPANIES.map((company) => (
                 <li
                   key={company}
-                  className="flex items-center gap-3 rounded-[14px] border border-line bg-page px-3 py-2.5"
+                  className="flex min-h-[92px] flex-col items-center justify-center gap-2 rounded-[14px] border border-line bg-page px-3 py-3"
                 >
-                  <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[13px] font-extrabold ${COMPANY_TONES[i % COMPANY_TONES.length]}`}
-                  >
-                    {initials(company)}
+                  <span className="flex h-12 w-full items-center justify-center rounded-xl bg-white px-2">
+                    <Image
+                      src={COMPANY_LOGOS[company]}
+                      alt={`${company} logo`}
+                      width={180}
+                      height={56}
+                      className="max-h-10 w-auto max-w-full object-contain"
+                    />
                   </span>
-                  <span className="text-[13px] font-bold leading-snug text-ink">
+                  <span className="text-center text-[12px] font-bold leading-snug text-ink sm:text-[13px]">
                     {company}
                   </span>
                 </li>
